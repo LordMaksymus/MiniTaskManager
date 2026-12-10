@@ -1,6 +1,6 @@
 # MiniTaskManager
 
-MiniTaskManager is a REST API for managing tasks. You can create, list, edit, and delete tasks, or toggle their completion status. The API uses FastAPI, PostgreSQL, and asynchronous SQLAlchemy with asyncpg.
+MiniTaskManager is a REST API for managing tasks. You can create, list, edit, and delete tasks, or toggle their completion status. The API uses FastAPI, PostgreSQL, and asynchronous SQLAlchemy with asyncpg. Redis caches task reads for up to 60 seconds.
 
 ## Run with Docker Compose
 
@@ -17,6 +17,7 @@ POSTGRES_USER=task_user
 POSTGRES_PASSWORD=local_dev_password
 POSTGRES_DB=tasks
 DATABASE_URL=postgresql+asyncpg://task_user:local_dev_password@db:5432/tasks
+REDIS_URL=redis://redis:6379/0
 ```
 
 ```bash
@@ -27,7 +28,7 @@ The application creates the tasks table at startup. Open [Swagger UI](http://loc
 
 ## Run locally without Docker
 
-Install Python 3.14 and start a PostgreSQL server with an existing database. Copy `.env.example` to `.env` and set `DATABASE_URL` to point to your database. If PostgreSQL runs on the same machine, use `localhost` and the port your server listens on.
+Install Python 3.14 and start a PostgreSQL server with an existing database. Copy `.env.example` to `.env` and set `DATABASE_URL` to point to your database. If PostgreSQL runs on the same machine, use `localhost` and the port your server listens on. Set `REDIS_URL=redis://localhost:6379/0` for a local Redis instance. The API falls back to PostgreSQL when Redis is unavailable.
 
 ```bash
 python3.14 -m venv .venv

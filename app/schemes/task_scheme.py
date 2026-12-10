@@ -33,15 +33,15 @@ class TaskUpdate(BaseModel):
     text: str | None = None
 
     is_done: bool | None = None
-    
-@model_validator(mode="after")
-def validate_update(self):
 
-    for field in self.model_fields_set:
+    @model_validator(mode="after")
+    def validate_update(self):
 
-        if getattr(self, field) is None:
-            raise ValueError(
-                f"{field} cannot be null"
-            )
+        for field in self.model_fields_set:
 
-    return self
+            if getattr(self, field) is None:
+                raise ValueError(
+                    f"{field} cannot be null"
+                )
+
+        return self

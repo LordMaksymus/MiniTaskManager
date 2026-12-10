@@ -3,7 +3,8 @@ from typing import Annotated
 from fastapi import (
     APIRouter,
     Depends,
-    HTTPException
+    HTTPException,
+    Request,
 )
 
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -27,9 +28,12 @@ router = APIRouter(
     tags=["Tasks"]
 )
 
-def get_task_service(db: Annotated[AsyncSession, Depends(get_db)]) -> TaskService:
+def get_task_service(
+    request: Request,
+    db: Annotated[AsyncSession, Depends(get_db)],
+) -> TaskService:
     repository = TaskNoteRepository(db)
-    return TaskService(repository)
+    return TaskService(repository, request.app.state.task_cache)
 
 Service = Annotated[TaskService, Depends(get_task_service)]
 
